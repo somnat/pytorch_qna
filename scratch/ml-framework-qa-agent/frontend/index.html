@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Framework Q&A Agent</title>
+    <meta name="description" content="Intelligent agent for answering PyTorch, NumPy, SciPy, and JAX questions">
+    <link rel="stylesheet" href="/static/style.css?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">🤖</span>
+                    <span class="logo-text">ML Framework Q&A</span>
+                </h1>
+                <div class="header-stats">
+                    <div class="stat">
+                        <span class="stat-label">Model:</span>
+                        <span class="stat-value" id="model-name">Qwen2.5-Coder</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Docs:</span>
+                        <span class="stat-value" id="doc-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Framework Filter -->
+            <div class="filter-section">
+                <label class="filter-label">Filter by Framework:</label>
+                <div class="framework-pills">
+                    <button class="pill active" data-framework="">All</button>
+                    <button class="pill" data-framework="pytorch">
+                        <span class="pill-icon">🔥</span> PyTorch
+                    </button>
+                    <button class="pill" data-framework="numpy">
+                        <span class="pill-icon">📊</span> NumPy
+                    </button>
+                    <button class="pill" data-framework="scipy">
+                        <span class="pill-icon">🔬</span> SciPy
+                    </button>
+                    <button class="pill" data-framework="jax">
+                        <span class="pill-icon">⚡</span> JAX
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-container" id="chat-container">
+                <div class="welcome-message">
+                    <div class="welcome-icon">👋</div>
+                    <h2>Welcome to ML Framework Q&A</h2>
+                    <p>Ask me anything about PyTorch, NumPy, SciPy, or JAX!</p>
+                    <div class="example-questions">
+                        <p class="example-label">Try asking:</p>
+                        <button class="example-btn" data-question="How do I create a tensor in PyTorch?">
+                            "How do I create a tensor in PyTorch?"
+                        </button>
+                        <button class="example-btn"
+                            data-question="What's the difference between NumPy and JAX for automatic differentiation?">
+                            "What's the difference between NumPy and JAX?"
+                        </button>
+                        <button class="example-btn" data-question="Show me how to use scipy.optimize for minimization">
+                            "Show me how to use scipy.optimize"
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-section">
+                <div class="input-container">
+                    <textarea id="question-input" placeholder="Ask a question about PyTorch, NumPy, SciPy, or JAX..."
+                        rows="1"></textarea>
+                    <button id="send-btn" class="send-btn" title="Send message">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M2 10L18 2L10 18L8 11L2 10Z" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-hint">
+                    Press <kbd>Enter</kbd> to send, <kbd>Shift+Enter</kbd> for new line
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js?v=2"></script>
+</body>
+
+</html>
